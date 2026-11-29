@@ -1,0 +1,15 @@
+# Keep the hk version in hk.pkl in sync with mise.toml.
+[[block]]
+target = 'hk.pkl'
+target-pattern = '(?s)^amends ".*?\nimport ".*?"'
+name = 'hk-version'
+same-as = 'mise.toml#/tools/hk/version'
+same-as-mode = 'set'
+same-as-pattern = '(?P<value>\d+\.\d+\.\d+)'
+
+# Keep the Node major version in package.json engines in sync with mise.toml.
+[[block]]
+target = 'package.json#/engines/node'
+name = 'node-version'
+same-as = 'mise.toml#/tools/node'
+same-as-pattern = '(?P<value>\d+)'

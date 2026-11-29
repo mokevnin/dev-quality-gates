@@ -1,19 +1,27 @@
 #!/usr/bin/env python3
 """Compare blockwatch 0.22.0 against google/keep-sorted v0.11.0 and simonepri/ifttt-lint 0.11.3.
 
-Requires Python 3, git, uv (for blockwatch-cli==0.22.0), plus keep-sorted v0.11.0
-and ifttt-lint 0.11.3 on PATH. Use an empty output directory:
+Requires Python 3, git (a full clone containing THIRD_PARTY_COMMIT), uv (for
+blockwatch-cli==0.22.0), plus keep-sorted v0.11.0 and ifttt-lint 0.11.3 on PATH.
+Use an empty output directory:
 
     python3 research/fixtures/blockwatch/run.py /tmp/blockwatch-results
 """
 
+import io
 import json
 import shutil
 import subprocess
 import sys
+import tarfile
 from pathlib import Path
 
 FIXTURES = Path(__file__).resolve().parent
+REPO_ROOT = FIXTURES.parents[2]
+THIRD_PARTY_COMMIT = "8f1e2f30592d72a11ccb84f657c4c5da532feb65"
+
+if len(sys.argv) != 2:
+    raise SystemExit("Pass an empty output directory")
 OUTPUT = Path(sys.argv[1]).resolve()
 if OUTPUT.exists() and any(OUTPUT.iterdir()):
     raise SystemExit("Use an empty output directory")
@@ -25,12 +33,15 @@ KS = ["keep-sorted"]
 IFTTT = ["ifttt-lint"]
 
 
-def sh(cmd, cwd, text=None):
-    return subprocess.run(cmd, cwd=cwd, input=text, capture_output=True, text=True)
+def sh(cmd, cwd, text=None, check=False):
+    res = subprocess.run(cmd, cwd=cwd, input=text, capture_output=True, text=True)
+    if check and res.returncode != 0:
+        raise SystemExit(f"{cmd}: exit {res.returncode}\n{res.stdout}{res.stderr}")
+    return res
 
 
 def check_version(cmd, expected):
-    out = sh([*cmd, "--version"], OUTPUT).stdout.strip()
+    out = sh([*cmd, "--version"], OUTPUT, check=True).stdout.strip()
     print(out, flush=True)
     if expected not in out:
         raise SystemExit(f"Expected {expected!r} from {cmd}, got {out!r}")
@@ -38,10 +49,14 @@ def check_version(cmd, expected):
 
 def commit(repo, message):
     if not (repo / ".git").exists():
-        sh(["git", "init", "-q"], repo)
-    sh(["git", "add", "."], repo)
-    sh(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
-        "commit", "-q", "-m", message], repo)
+        sh(["git", "init", "-q"], repo, check=True)
+    sh(["git", "add", "."], repo, check=True)
+    sh(
+        ["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+         "commit", "-q", "-m", message],
+        repo,
+        check=True,
+    )
 
 
 summary = []
@@ -81,39 +96,57 @@ assert len(json.loads(drift_sarif.stderr)["runs"][0]["results"]) == 2
 
 expect("sync-drift-ifttt-lint", [*IFTTT, "--diff", "HEAD~1...HEAD", "--format", "json"], sync, 0)
 
-# 2. Diff coupling (`affects` to a Markdown heading vs ifttt-lint LINT.IfChange comments)
+# 2. Diff coupling without tags in docs/roles.md: whole-file (ifttt-lint) vs heading section (blockwatch)
+DOCS_BASE = "# Overview\n\nIntro.\n\n# Roles\n\n- admin\n"
+DOCS_WRONG_SECTION = "# Overview\n\nUpdated intro.\n\n# Roles\n\n- admin\n"
+DOCS_ROLES_UPDATED = "# Overview\n\nUpdated intro.\n\n# Roles\n\n- admin\n- editor\n"
+
 bw_repo = WORK / "coupling-bw"
 (bw_repo / "src").mkdir(parents=True)
 (bw_repo / "docs").mkdir(parents=True)
 (bw_repo / "src/roles.py").write_text('# <block name="roles" affects="docs/roles.md#/Roles">\nROLES = ["admin"]\n# </block>\n')
-(bw_repo / "docs/roles.md").write_text("# Roles\n\n- admin\n")
+(bw_repo / "docs/roles.md").write_text(DOCS_BASE)
 commit(bw_repo, "init")
 
 (bw_repo / "src/roles.py").write_text('# <block name="roles" affects="docs/roles.md#/Roles">\nROLES = ["admin", "editor"]\n# </block>\n')
 commit(bw_repo, "edit code only")
-diff1 = sh(["git", "diff", "--patch", "HEAD~1...HEAD"], bw_repo).stdout
-expect("coupling-bw-fail", [*BW, "--diff"], bw_repo, 1, text=diff1)
+diff1 = sh(["git", "diff", "--patch", "HEAD~1...HEAD"], bw_repo, check=True).stdout
+bw_fail1 = expect("coupling-bw-code-only-fail", [*BW, "--diff"], bw_repo, 1, text=diff1)
+assert json.loads(bw_fail1.stderr)["src/roles.py"][0]["code"] == "affects"
 
-(bw_repo / "docs/roles.md").write_text("# Roles\n\n- admin\n- editor\n")
-commit(bw_repo, "update docs")
-diff2 = sh(["git", "diff", "--patch", "HEAD~2...HEAD"], bw_repo).stdout
-expect("coupling-bw-pass", [*BW, "--diff"], bw_repo, 0, text=diff2)
+(bw_repo / "docs/roles.md").write_text(DOCS_WRONG_SECTION)
+commit(bw_repo, "edit unrelated doc section")
+diff2 = sh(["git", "diff", "--patch", "HEAD~2...HEAD"], bw_repo, check=True).stdout
+bw_fail2 = expect("coupling-bw-wrong-section-fail", [*BW, "--diff"], bw_repo, 1, text=diff2)
+assert json.loads(bw_fail2.stderr)["src/roles.py"][0]["code"] == "affects"
+
+(bw_repo / "docs/roles.md").write_text(DOCS_ROLES_UPDATED)
+commit(bw_repo, "update Roles section")
+diff3 = sh(["git", "diff", "--patch", "HEAD~3...HEAD"], bw_repo, check=True).stdout
+expect("coupling-bw-roles-pass", [*BW, "--diff"], bw_repo, 0, text=diff3)
 
 ifttt_repo = WORK / "coupling-ifttt"
 (ifttt_repo / "src").mkdir(parents=True)
 (ifttt_repo / "docs").mkdir(parents=True)
-(ifttt_repo / "src/roles.py").write_text("# LINT.IfChange(roles)\nROLES = [\"admin\"]\n# LINT.ThenChange(//docs/roles.md:roles)\n")
-(ifttt_repo / "docs/roles.md").write_text("# Roles\n\n<!-- LINT.IfChange(roles) -->\n- admin\n<!-- LINT.ThenChange(//src/roles.py:roles) -->\n")
+(ifttt_repo / "src/roles.py").write_text('# LINT.IfChange\nROLES = ["admin"]\n# LINT.ThenChange(//docs/roles.md)\n')
+(ifttt_repo / "docs/roles.md").write_text(DOCS_BASE)
 commit(ifttt_repo, "init")
 
-(ifttt_repo / "src/roles.py").write_text("# LINT.IfChange(roles)\nROLES = [\"admin\", \"editor\"]\n# LINT.ThenChange(//docs/roles.md:roles)\n")
+(ifttt_repo / "src/roles.py").write_text('# LINT.IfChange\nROLES = ["admin", "editor"]\n# LINT.ThenChange(//docs/roles.md)\n')
 commit(ifttt_repo, "edit code only")
-expect("coupling-ifttt-fail", [*IFTTT, "--diff", "HEAD~1...HEAD", "--format", "json"], ifttt_repo, 1)
+ifttt_fail = expect("coupling-ifttt-code-only-fail", [*IFTTT, "--diff", "HEAD~1...HEAD", "--format", "json"], ifttt_repo, 1)
+assert len(json.loads(ifttt_fail.stdout)["diagnostics"]) == 1
 expect("coupling-ifttt-sarif", [*IFTTT, "--diff", "HEAD~1...HEAD", "--format", "sarif"], ifttt_repo, 2)
 
-(ifttt_repo / "docs/roles.md").write_text("# Roles\n\n<!-- LINT.IfChange(roles) -->\n- admin\n- editor\n<!-- LINT.ThenChange(//src/roles.py:roles) -->\n")
-commit(ifttt_repo, "update docs")
-expect("coupling-ifttt-pass", [*IFTTT, "--diff", "HEAD~2...HEAD", "--format", "json"], ifttt_repo, 0)
+# Whole-file ThenChange(//docs/roles.md) passes on any edit to docs/roles.md;
+# narrowing to a section requires LINT.IfChange/LINT.ThenChange labels inside docs/roles.md.
+(ifttt_repo / "docs/roles.md").write_text(DOCS_WRONG_SECTION)
+commit(ifttt_repo, "edit unrelated doc section")
+expect("coupling-ifttt-wrong-section-pass", [*IFTTT, "--diff", "HEAD~2...HEAD", "--format", "json"], ifttt_repo, 0)
+
+(ifttt_repo / "docs/roles.md").write_text(DOCS_ROLES_UPDATED)
+commit(ifttt_repo, "update Roles section")
+expect("coupling-ifttt-roles-pass", [*IFTTT, "--diff", "HEAD~3...HEAD", "--format", "json"], ifttt_repo, 0)
 
 # 3. Sorted and unique block (`blockwatch` check-only vs `keep-sorted` autofix)
 sort_bw = WORK / "sort-bw"
@@ -140,6 +173,30 @@ broken.mkdir()
 (broken / "app.py").write_text('# <block name="port" same-as="missing.py#/PORT">\nPORT = 8080\n# </block>\n')
 commit(broken, "init")
 expect("broken-ref-exits-2", BW, broken, 2)
+
+# 5. Independent third-party repo run (dev-quality-gates at THIRD_PARTY_COMMIT, config-only)
+real = WORK / "dev-quality-gates"
+real.mkdir()
+archive = subprocess.run(
+    ["git", "-C", str(REPO_ROOT), "archive", "--format=tar", THIRD_PARTY_COMMIT],
+    capture_output=True,
+)
+if archive.returncode != 0:
+    raise SystemExit(
+        f"git archive failed for {THIRD_PARTY_COMMIT} (run from a full clone):\n"
+        f"{archive.stderr.decode(errors='replace')}"
+    )
+with tarfile.open(fileobj=io.BytesIO(archive.stdout), mode="r:") as tar:
+    tar.extractall(real, filter="data")
+shutil.copy(FIXTURES / "dev-quality-gates/blockwatch.toml", real / "blockwatch.toml")
+commit(real, "add blockwatch.toml")
+
+real_clean = expect("third-party-clean", [*BW, "--verbosity", "summary"], real, 0)
+assert "2 blocks" in real_clean.stdout and "2 checks" in real_clean.stdout, real_clean.stdout
+mise = real / "mise.toml"
+mise.write_text(mise.read_text().replace("2.11.1", "2.12.0", 1))
+real_drift = expect("third-party-drift", BW, real, 1)
+assert set(json.loads(real_drift.stderr)) == {"hk.pkl"}
 
 (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 print(f"All {len(summary)} checks passed.", flush=True)
