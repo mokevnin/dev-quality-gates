@@ -1,0 +1,16 @@
+{
+  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "jsPlugins": [{ "name": "effect", "specifier": "eslint-plugin-react-you-might-not-need-an-effect" }],
+  "rules": {
+    "react/no-deriving-state-in-effects": "error",
+    "effect/no-derived-state": "error",
+    "effect/no-chain-state-updates": "error",
+    "effect/no-event-handler": "error",
+    "effect/no-adjust-state-on-prop-change": "error",
+    "effect/no-reset-all-state-on-prop-change": "error",
+    "effect/no-pass-live-state-to-parent": "error",
+    "effect/no-pass-data-to-parent": "error",
+    "effect/no-external-store-subscription": "error",
+    "effect/no-initialize-state": "error"
+  }
+}

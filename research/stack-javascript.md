@@ -39,7 +39,8 @@ Confidence: **medium**. Not verified: real speed (only blog benchmarks that disa
 |---|---|---|---|
 | [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) | v7.37.5 (2025-04-03) | MIT | Peer `eslint ^9.7` max; commits continue (push 2026-10-23), open PRs for ESLint 10. |
 | [eslint-plugin-react-hooks](https://www.npmjs.com/package/eslint-plugin-react-hooks) | 7.1.1 (npm 2026-10-23) | MIT | Peer includes ESLint 10. |
-| [@eslint-react/eslint-plugin](https://www.npmjs.com/package/@eslint-react/eslint-plugin) | 5.28.8 (2026-10-23) | MIT | Active alternative; not compared on rule coverage. |
+| [@eslint-react/eslint-plugin](https://www.npmjs.com/package/@eslint-react/eslint-plugin) | 5.28.8 (2026-10-23) | MIT | Active alternative. Effect rules compared on 5.30.7 in [react-effects.md](react-effects.md). |
+| [eslint-plugin-react-you-might-not-need-an-effect](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect) | 1.3.4 (2026-12-01) | MIT | Nine effect anti-pattern rules; runs in Oxlint `jsPlugins` ([react-effects.md](react-effects.md)). |
 | [eslint-plugin-vue](https://github.com/vuejs/eslint-plugin-vue) | v10.11.1 (2026-09-24) | MIT | Peer ESLint 10 ok. |
 | [eslint-plugin-svelte](https://github.com/sveltejs/eslint-plugin-svelte) | 3.23.1 (2026-10-09) | MIT | Peer ESLint 10 ok. |
 | [angular-eslint](https://github.com/angular-eslint/angular-eslint) | v22.6.0 (2026-10-11) | MIT | Peer ESLint 9 or 10. |
@@ -89,6 +90,8 @@ Read, not run: the 0-100 score comes from a remote score API and the supply-chai
 Overlap: its lint rules sit on Oxlint, and the hooks, a11y and key rules duplicate eslint-plugin-react-hooks, jsx-a11y and eslint-plugin-react. Dead code overlaps Knip. It also ships `eslint-plugin-react-doctor` and `oxlint-plugin-react-doctor` 0.9.18, so the rules can run inside the recommended linter instead of a second CLI.
 
 Verdict: **not added as a README entry.** Reason: overlap with the lint entry and Knip, a non-standard licence, and a score that depends on a remote service. Worth a second look: the React-specific rules (derived state, effects, rerender) that eslint-plugin-react lacks, via its ESLint or Oxlint plugin. Confidence: medium; I did not compare rule coverage against `@eslint-react/eslint-plugin` or measure speed.
+
+Update 2026-12-01 (0.9.23, 15.2k stars, 539 open issues): the open point is settled in [react-effects.md](react-effects.md). Eight of its effect rules are ported from the MIT plugin eslint-plugin-react-you-might-not-need-an-effect, which runs in Oxlint `jsPlugins` beside the built-in `react` plugin. Its own extra rules (`prefer-use-sync-external-store`, `no-fetch-in-effect` and others) did not change the verdict.
 
 ## 5. Architecture and import boundaries
 

@@ -274,10 +274,11 @@
       "sources": [
         "https://oxc.rs/docs/guide/usage/linter.html",
         "https://oxc.rs/docs/guide/usage/formatter.html",
-        "research/stack-javascript.md"
+        "research/stack-javascript.md",
+        "research/react-effects.md"
       ],
       "rationale": "Rust-native linter (ESLint-compatible rules) and formatter (Prettier-compatible) from the Oxc toolchain. One fast toolchain instead of ESLint plus Prettier.",
-      "limitations": "oxfmt is pre-1.0. Oxlint exits 0 on warnings, so pass `--deny-warnings` in CI (tested). Per its docs, Vue, Svelte and Angular template files are not linted and the plugin ecosystem is smaller than ESLint's: keep ESLint only where you depend on those.",
+      "limitations": "oxfmt is pre-1.0. Oxlint exits 0 on warnings, so pass `--deny-warnings` in CI (tested). Per its docs, Vue, Svelte and Angular template files are not linted and the plugin ecosystem is smaller than ESLint's: keep ESLint only where you depend on those. React rules are off until `react` is added to `plugins`; list the defaults too (`typescript`, `unicorn`, `oxc`), because a `plugins` list replaces them. For effect anti-patterns (derived state, effect chains, events handled in effects) add `react/no-deriving-state-in-effects` and load eslint-plugin-react-you-might-not-need-an-effect through `jsPlugins`, which the Oxlint docs still call alpha (tested in research/react-effects.md).",
       "details": "research/stack-javascript.md"
     },
     {
