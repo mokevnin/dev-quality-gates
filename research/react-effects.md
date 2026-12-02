@@ -10,7 +10,7 @@ The [React Doctor review](stack-javascript.md#react-doctor-reviewed-2026-10-26) 
 
 | Plugin | Version | Licence | Activity | How it runs in Oxlint |
 |---|---|---|---|---|
-| Oxlint built-in `react`, `react_perf` | 1.96.0 (npm, 2026-11-30) | MIT | see [the JavaScript notes](stack-javascript.md) `react` in `plugins`, native Rust |
+| Oxlint built-in `react`, `react_perf` | 1.96.0 (npm, 2026-11-30) | MIT | see [the JavaScript notes](stack-javascript.md) | `react` in `plugins`, native Rust |
 | [eslint-plugin-react-you-might-not-need-an-effect](https://github.com/nickjvandyke/eslint-plugin-react-you-might-not-need-an-effect) | 1.3.4 (npm, 2026-12-01) | MIT | 1.9k stars, push 2026-12-01 | `jsPlugins` |
 | [@eslint-react/eslint-plugin](https://github.com/Rel1cx/eslint-react) | 5.30.7 (npm, 2026-11-28) | MIT | 595 stars, push 2026-11-28 | `jsPlugins`, without type-aware rules |
 | [oxlint-plugin-react-doctor](https://github.com/millionco/react-doctor/blob/main/packages/oxlint-plugin-react-doctor/README.md) | 0.9.23 (2026-11-13) | Modified MIT | 15.2k stars, 539 open issues | `jsPlugins` |
