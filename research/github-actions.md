@@ -75,7 +75,7 @@ We read the code behind the misses of high severity:
 - **`artipacked`.** 114 of the 173 are `actions/checkout` v6 or later, which arbitre reports as `persisted-credentials`, only in `pedantic`. The other 59 are in workflows that push or open pull requests, where arbitre documents that it does not report a step whose credential is used later.
 - **`github-env`.** All 10 write values that GitHub sets, and the repository ignores them with that reason.
 - **`unsound-condition`.** zizmor is wrong here. It calls `if: |` followed by `${{ }}` always true, but GitHub [trims trailing newlines](https://github.blog/changelog/2026-01-29-github-actions-smarter-editing-clearer-debugging-and-a-new-case-function/) since January 2026.
-- **`unsafe-checkout`: a real gap in arbitre.** In a `workflow_run` workflow, `allow-unsafe-pr-checkout: true` with a `ref` from `needs.*.outputs` is not reported in any profile. We reproduced it on a minimal workflow; the same step under `pull_request_target` is reported.
+- **`unsafe-checkout`.** One step in PyTorch, in a `workflow_run` workflow. arbitre [treats](https://github.com/jdx/arbitre/blob/main/docs/checks.md#check-untrusted-checkout) the `if:` conditions and the `environment:` of its jobs as gates; with both removed, it reports the step. zizmor reports it either way. For `workflow_run`, arbitre also reads the workflow named in `workflows:`, so check the whole repository and not a single file.
 
 In the other direction, the `default` profile reported problems that zizmor has no audit for, such as 829 jobs without a timeout, 69 pipelines without `pipefail` and 36 unverified downloads. We did not review those for false positives.
 
@@ -95,8 +95,6 @@ From the parity page, "Known gaps":
 - `bot-conditions` does not report a negated bot test.
 - `ref-version-mismatch` does not check a comment that names a branch.
 - Some rules report at a different line than zizmor.
-
-From our run: `allow-unsafe-pr-checkout` in some `workflow_run` workflows, see above.
 
 ## When to add zizmor
 
