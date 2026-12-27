@@ -24,7 +24,7 @@ jobs:
 
       # Installs the tools pinned in mise.toml, the same ones used locally.
       - name: Setup mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -38,7 +38,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Runs rumdl, typos, jactionlint, the registry check, typecheck and lychee through hk.
+      # Runs rumdl, typos, arbitre, the registry check, typecheck and lychee through hk.
       - name: Run checks
         run: mise run check
         env:

@@ -1,15 +1,15 @@
 # One toolchain for developers, git hooks and CI: `mise install`, then `mise run check`.
-min_version = "2026.11.3"
+min_version = "2026.12.11"
 
 [tools]
 node = "26"
-pnpm = "12.18.0"
-hk = { version = "2.11.1", workflow = "release.yml" }
-pkl = "0.33.0"
-rumdl = "0.3.2"
-typos = "1.52.0"
+pnpm = "12.31.0"
+hk = { version = "2.19.0", workflow = "release.yml" }
+pkl = "0.33.2"
+rumdl = "0.4.4"
+typos = "1.53.0"
 lychee = "0.24.2"
-jactionlint = { version = "2.5.0", workflow = "release.yaml" }
+arbitre = "3.2.0"
 
 [tasks.setup]
 description = "Install dependencies and the git hooks"
