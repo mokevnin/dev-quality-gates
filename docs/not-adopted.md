@@ -15,7 +15,7 @@ Reasons used below:
 | Tool | Reason | What would change the answer |
 |---|---|---|
 | [actionlint](https://github.com/rhysd/actionlint) | Superseded by arbitre (jactionlint before v3), whose `correctness` profile covers it. Last release 2026-03-30. | arbitre becomes unmaintained. |
-| [zizmor](https://github.com/zizmorcore/zizmor) (by default) | Overlap: arbitre has a rule for each zizmor audit, and its `pedantic` profile covered 95% of zizmor's findings in our run. Allowed as an addition in the cases listed in [research/github-actions.md](../research/github-actions.md). | More gaps of high severity in arbitre than the one we found. |
+| [zizmor](https://github.com/zizmorcore/zizmor) (by default) | Overlap: arbitre has a rule for each zizmor audit, and its `pedantic` profile covered 95% of zizmor's findings in our run. Allowed as an addition in the cases listed in [research/github-actions.md](../research/github-actions.md). | A comparison that finds real gaps of high severity in arbitre. |
 | [pinact](https://github.com/suzuki-shunsuke/pinact) | Overlap: `arbitre update` pins actions to commit SHAs and updates them after a cooldown. | You want pinning without adopting a linter. |
 | [cspell](https://github.com/streetsidesoftware/cspell) | Overlap with typos, which has fewer false positives and needs little setup. | You need project dictionaries or many natural languages. |
 | [detect-secrets](https://github.com/Yelp/detect-secrets) | Stale: last release v1.5.0 on 2024-05-06. | A new release and a comparison with the other secret scanners. |
