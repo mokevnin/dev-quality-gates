@@ -2,18 +2,21 @@
   "$schema": "./tools.schema.json",
   "tools": [
     {
-      "id": "jactionlint",
-      "name": "jactionlint",
-      "repo": "jdx/jactionlint",
+      "id": "arbitre",
+      "name": "arbitre",
+      "repo": "jdx/arbitre",
       "category": "GitHub Actions",
-      "last_reviewed": "2026-10-23",
+      "last_reviewed": "2026-12-27",
       "sources": [
-        "https://github.com/jdx/jactionlint/blob/main/docs/zizmor-parity.md",
-        "https://github.com/jdx/jactionlint/blob/main/docs/actionlint.md",
-        "research/github-actions.md"
+        "https://github.com/jdx/arbitre/blob/main/docs/zizmor-parity.md",
+        "https://github.com/jdx/arbitre/blob/main/docs/actionlint.md",
+        "https://github.com/jdx/arbitre/blob/main/docs/update.md",
+        "https://github.com/jdx/arbitre/blob/main/docs/v3-migration.md",
+        "research/github-actions.md",
+        "research/fixtures/arbitre-zizmor/run.py"
       ],
-      "rationale": "lints GitHub Actions workflows, composite actions and `dependabot.yml` for correctness, security and policy in one binary. `--fix` repairs what has a mechanical fix; with `--online` it also pins tags to commit SHAs.",
-      "limitations": "created in October 2026 and run by one maintainer; parity with zizmor is self-reported. If you need an established second implementation, offline archived-action detection, pre-commit config audits or an LSP, add [zizmor](https://github.com/zizmorcore/zizmor).",
+      "rationale": "lints GitHub Actions workflows, composite actions and `dependabot.yml` for correctness, security and policy in one binary. `--fix` repairs what has a mechanical fix; `arbitre update` moves actions to newer releases after a cooldown and pins them to commit SHAs.",
+      "limitations": "called jactionlint before v3 (December 2026), a rewrite in Rust under a new package name, so upgrading jactionlint does not install it. Created in October 2026 and run by one maintainer; in our run its default profile covered half of zizmor's default findings and `pedantic` 95%. If you need an established second implementation, offline archived-action detection, pre-commit config audits or an LSP, add [zizmor](https://github.com/zizmorcore/zizmor).",
       "details": "research/github-actions.md"
     },
     {
@@ -26,7 +29,7 @@
         "https://github.com/getplumber/plumber#readme"
       ],
       "rationale": "security scanner for GitLab CI pipelines: checks `.gitlab-ci.yml`, resolved includes and project settings such as branch protection, and reports to the terminal, JSON, SARIF and GitLab SAST.",
-      "limitations": "Created 2026-01-19 and pre-1.0. A security and compliance scanner, not a syntax checker: use GitLab's own CI Lint (also `glab ci lint`) for syntax. Its exit codes were not checked here. For GitHub Actions we recommend jactionlint instead."
+      "limitations": "Created 2026-01-19 and pre-1.0. A security and compliance scanner, not a syntax checker: use GitLab's own CI Lint (also `glab ci lint`) for syntax. Its exit codes were not checked here. For GitHub Actions we recommend arbitre instead."
     },
     {
       "id": "ruff",
@@ -117,7 +120,7 @@
         "https://www.shellcheck.net/wiki/"
       ],
       "rationale": "bugs and portability problems in `sh`, `bash`, `dash` and `ksh`.",
-      "limitations": "a stable-tool exception, last release in August 2025 with ongoing commits; no zsh. jactionlint already runs it on workflow `run:` steps.",
+      "limitations": "a stable-tool exception, last release in August 2025 with ongoing commits; no zsh. arbitre already runs it on workflow `run:` steps.",
       "stable_exception": true
     },
     {

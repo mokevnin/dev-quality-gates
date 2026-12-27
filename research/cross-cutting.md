@@ -93,7 +93,7 @@ Limits: hk is smaller than prek and Lefthook, does not install the linters (they
 | [yamllint](https://github.com/adrienverge/yamllint) | v1.38.0, 2026-01-13 | 2026-09-19 | GPL-3.0 | 3.5k |
 | [taplo](https://github.com/tamasfe/taplo) | 0.10.0, 2025-05-23 | 2026-07-28 | MIT | 2.4k |
 
-**Recommendation: check-jsonschema** for structural validity of YAML/JSON/TOML against a JSON Schema (local or remote, cached; ships pre-commit hooks such as `check-github-workflows`, README). Add yamllint only if you want YAML style rules (line length, indentation, duplicate keys). Overlap: jactionlint already covers workflows and `dependabot.yml`; use check-jsonschema for everything else (Renovate config, `.pre-commit-config.yaml`, your own schemas).
+**Recommendation: check-jsonschema** for structural validity of YAML/JSON/TOML against a JSON Schema (local or remote, cached; ships pre-commit hooks such as `check-github-workflows`, README). Add yamllint only if you want YAML style rules (line length, indentation, duplicate keys). Overlap: arbitre already covers workflows and `dependabot.yml`; use check-jsonschema for everything else (Renovate config, `.pre-commit-config.yaml`, your own schemas).
 
 Limits: 347 stars and mostly one maintainer (Stephen Rosen, from the LICENSE header); remote schemas add a network dependency (vendor them offline). taplo has had no release for 17 months; not proposed. Not verified: breadth of its bundled schema catalogue; exit-code semantics (hooks rely on them).
 
@@ -322,7 +322,7 @@ Ready to paste into the matching categories (new categories: Secrets, Vulnerabil
     "last_reviewed": "2026-10-23",
     "sources": ["https://github.com/python-jsonschema/check-jsonschema#readme", "research/cross-cutting.md"],
     "rationale": "Validates YAML, JSON and TOML against JSON Schema with ready pre-commit hooks; structural validity, which yamllint does not cover.",
-    "limitations": "347 stars, mostly one maintainer. Remote schemas need network or vendoring. No style rules (yamllint). Overlaps jactionlint for workflows and dependabot.yml."
+    "limitations": "347 stars, mostly one maintainer. Remote schemas need network or vendoring. No style rules (yamllint). Overlaps arbitre for workflows and dependabot.yml."
   },
   {
     "id": "spectral",

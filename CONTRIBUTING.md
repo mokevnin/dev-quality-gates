@@ -97,7 +97,7 @@ Say in `rationale` or `limitations` what you ran and what you only read: a tool 
 
 ## Checks
 
-The `Lint` workflow runs rumdl, lychee, typos, jactionlint on this repository's own workflows, and the registry check. Run them locally before you push. Pin every action in this repository to a full commit SHA with a version comment.
+The `Lint` workflow runs rumdl, lychee, typos, arbitre on this repository's own workflows, and the registry check. Run them locally before you push. Pin every action in this repository to a full commit SHA with a version comment.
 
 Dependabot pull requests merge themselves: the `Dependabot auto-merge` workflow turns on auto-merge, and GitHub squashes the pull request once the required `check` job passes. A failing check leaves it open for a human.
 

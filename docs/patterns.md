@@ -1,6 +1,6 @@
 # Setup patterns
 
-Tools alone do not enforce anything. These patterns decide when they run. They come from real repositories, for example [sphericon](https://github.com/getsphericon/sphericon), which runs jactionlint, zizmor, gitleaks, typos, knip, ast-grep, commitlint and golangci-lint together. Adapt, do not copy.
+Tools alone do not enforce anything. These patterns decide when they run. They come from real repositories, for example [sphericon](https://github.com/getsphericon/sphericon), which runs arbitre, betterleaks, typos, knip, ast-grep, commitlint and golangci-lint together. Adapt, do not copy.
 
 ## Three tiers
 
@@ -47,7 +47,7 @@ Dates are for suppressions that hide a security or risk finding: a vulnerability
 
 ## Dependabot cooldown
 
-A `cooldown` with `default-days` in `dependabot.yml` delays updates to freshly published versions, which reduces exposure to compromised releases. jactionlint checks this (`dependabot-cooldown`). Renovate's equivalent is `minimumReleaseAge`.
+A `cooldown` with `default-days` in `dependabot.yml` delays updates to freshly published versions, which reduces exposure to compromised releases. arbitre checks this (`dependabot-cooldown`). Without an update bot, `arbitre update --apply --freeze --min-age 7` applies the same delay to pinned actions. Renovate's equivalent is `minimumReleaseAge`.
 
 ## Reporting versus enforcing
 

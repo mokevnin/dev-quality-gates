@@ -1,4 +1,6 @@
 [default.extend-words]
+# The GitHub Actions linter, not a misspelt "arbiter".
+arbitre = "arbitre"
 # Tool names, not misspellings.
 Sherif = "Sherif"
 Synopsys = "Synopsys"

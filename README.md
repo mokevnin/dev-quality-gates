@@ -36,7 +36,7 @@ The entries below are **generated from [`tools.json`](tools.json)** (`pnpm run r
 
 ### GitHub Actions
 
-- **[jactionlint](https://github.com/jdx/jactionlint)**: lints GitHub Actions workflows, composite actions and `dependabot.yml` for correctness, security and policy in one binary. `--fix` repairs what has a mechanical fix; with `--online` it also pins tags to commit SHAs. [Details](research/github-actions.md).
+- **[arbitre](https://github.com/jdx/arbitre)**: lints GitHub Actions workflows, composite actions and `dependabot.yml` for correctness, security and policy in one binary. `--fix` repairs what has a mechanical fix; `arbitre update` moves actions to newer releases after a cooldown and pins them to commit SHAs. [Details](research/github-actions.md).
 
 ### GitLab CI
 

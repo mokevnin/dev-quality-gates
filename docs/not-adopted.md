@@ -14,9 +14,9 @@ Reasons used below:
 
 | Tool | Reason | What would change the answer |
 |---|---|---|
-| [actionlint](https://github.com/rhysd/actionlint) | Superseded by jactionlint, whose `correctness` profile covers it. Last release 2026-03-30. | jactionlint becomes unmaintained. |
-| [zizmor](https://github.com/zizmorcore/zizmor) (by default) | Overlap: jactionlint has a rule for each zizmor audit. Allowed as an addition in the cases listed in [research/github-actions.md](../research/github-actions.md). | An independent comparison finding real gaps in jactionlint. |
-| [pinact](https://github.com/suzuki-shunsuke/pinact) | Overlap: `jactionlint --online --fix` pins tags to commit SHAs. | You want pinning without adopting a linter. |
+| [actionlint](https://github.com/rhysd/actionlint) | Superseded by arbitre (jactionlint before v3), whose `correctness` profile covers it. Last release 2026-03-30. | arbitre becomes unmaintained. |
+| [zizmor](https://github.com/zizmorcore/zizmor) (by default) | Overlap: arbitre has a rule for each zizmor audit, and its `pedantic` profile covered 95% of zizmor's findings in our run. Allowed as an addition in the cases listed in [research/github-actions.md](../research/github-actions.md). | More gaps of high severity in arbitre than the one we found. |
+| [pinact](https://github.com/suzuki-shunsuke/pinact) | Overlap: `arbitre update` pins actions to commit SHAs and updates them after a cooldown. | You want pinning without adopting a linter. |
 | [cspell](https://github.com/streetsidesoftware/cspell) | Overlap with typos, which has fewer false positives and needs little setup. | You need project dictionaries or many natural languages. |
 | [detect-secrets](https://github.com/Yelp/detect-secrets) | Stale: last release v1.5.0 on 2024-05-06. | A new release and a comparison with the other secret scanners. |
 | [cocogitto](https://github.com/cocogitto/cocogitto), [convco](https://github.com/convco/convco), [committed](https://github.com/crate-ci/committed) | Rust Conventional Commits tools, but small (1.2k, 329 and 185 stars) and slower to release; cocogitto's last push is 2026-04. commitlint has about 44 million npm downloads a month. | One of them gains adoption and a release pace close to commitlint's, and you do not want Node. |
@@ -89,7 +89,6 @@ Not rejected: these are in [Under review](../README.md#under-review) because we 
 | vacuum, squawk, oxfmt, govulncheck, OpenSSF Scorecard, go-test-coverage | Not compared with alternatives yet, so not recommended. |
 | release-please | Release automation, not enforcement. |
 | CodeQL | Not checked against the other security scanners. |
-| pinact, zizmor next to jactionlint | Overlap, see above. |
 
 schemalens was adopted after the same review with its conflict of interest stated in the entry. What we did take: typos, ast-grep rules with tests, Dependabot `cooldown`, and the patterns in [patterns.md](patterns.md).
 

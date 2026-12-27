@@ -136,7 +136,7 @@ just (36.4k stars, crates* 559k, CC0), mise (35.3k stars, MIT), Deno (108.7k sta
 | oxlint (with oxfmt) | Keep | beats Biome on downloads; Biome stays named in limitations | medium-high |
 | betterleaks | Keep; mention Kingfisher for live validation | Kingfisher is the strongest Rust rival but not more popular | medium |
 | import-linter | Keep | tach is pre-1.0 and 4.6x smaller | medium-low |
-| jactionlint | Keep (owner decision) | zizmor is 6.8k stars but owner decided | n/a |
+| jactionlint (arbitre since v3) | Keep (owner decision) | zizmor is 6.8k stars but owner decided | n/a |
 | rumdl, ruff, mago, typos, lychee, ast-grep, squawk | Keep | confirmed active; rumdl is MIT despite NOASSERTION | high |
 | Under review: Git hooks | Resolve to hk, with mise | owner decision: mise and its tools are recommended; prek has 8.7k stars against hk's 1.3k | medium |
 | Under review: Python types | Resolve to ty (or Pyrefly if stable API is required) | ty has 5x downloads, 2.8x stars, but beta | medium-low |
@@ -179,7 +179,7 @@ just (36.4k stars, crates* 559k, CC0), mise (35.3k stars, MIT), Deno (108.7k sta
       "https://github.com/jdx/mise",
       "https://mise.jdx.dev/"
     ],
-    "rationale": "Pins the versions of tools (and hk, and the linters hk runs) in one `mise.toml` and runs tasks, so developers, hooks and CI use identical versions; `mise run check` is the single entry point. By the author of hk and jactionlint; 35.3k stars, MIT.",
+    "rationale": "Pins the versions of tools (and hk, and the linters hk runs) in one `mise.toml` and runs tasks, so developers, hooks and CI use identical versions; `mise run check` is the single entry point. By the author of hk and arbitre; 35.3k stars, MIT.",
     "limitations": "It is an installer and task runner, not a checker, so it enforces nothing by itself. Tools installed from GitHub releases or language registries still need version pinning and review like any dependency."
   },
   {
